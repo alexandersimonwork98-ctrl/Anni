@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANNI — Santa Catalina, Mallorca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── RESET ─────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ─── FONTS ──────────────────────────────────────────────── */
+    @font-face {
+      font-family: 'Churchward';
+      src: url('Fonts/Churchward Roundsquare.TTF') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    @font-face {
+      font-family: 'Belgika';
+      src: url('Fonts/belgika-40th-webfont.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    @font-face {
+      font-family: 'Autobus';
+      src: url('Fonts/Autobus-Bold.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    /* ─── TOKENS ─────────────────────────────────────────────── */
+    :root {
+      --black: #0a0a0a;
+      --white: #f5f0e8;
+      --cream: #ede8dc;
+      --rule: 1.5px solid #0a0a0a;
+      --gap: clamp(2rem, 5vw, 5rem);
+    }
+
+    /* ─── BASE ───────────────────────────────────────────────── */
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--white);
+      color: var(--black);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(16px, 1.2vw, 19px);
+      line-height: 1.7;
+      overflow-x: hidden;
+      cursor: crosshair;
+    }
+
+    /* ─── GRAIN OVERLAY ──────────────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.04;
+    }
+
+    /* ─── TYPOGRAPHY ──────────────────────────────────────────── */
+    .display {
+      font-family: 'Autobus', sans-serif;
+      font-weight: normal;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      line-height: 0.92;
+    }
+
+    .logo-type {
+      font-family: 'Churchward', serif;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 0.92;
+    }
+
+    .eyebrow {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    /* ─── NAV ────────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 2.5rem;
+      background: rgba(245, 240, 232, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: var(--rule);
+    }
+
+    nav .nav-logo {
+      font-family: 'Churchward', serif;
+      font-size: 1.3rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--black);
+      text-decoration: none;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2.5rem;
+    }
+
+    nav a {
+      font-family: 'Autobus', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--black);
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    nav a:hover { opacity: 0.4; }
+
+    /* ─── HERO ────────────────────────────────────────────────── */
+    .hero {
+      min-height: 100svh;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      padding: 0 2.5rem;
+      padding-top: 6rem;
+      border-bottom: var(--rule);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2rem;
+      position: relative;
+      z-index: 2;
+      backdrop-filter: blur(8px) brightness(1.05);
+      -webkit-backdrop-filter: blur(8px) brightness(1.05);
+    }
+
+    .hero-headline {
+      display: flex;
+      align-items: center;
+      gap: 0.05em;
+    }
+
+    .hero-headline h1 {
+      font-size: clamp(5rem, 16vw, 18rem);
+      line-height: 0.92;
+    }
+
+    .hero-logomark {
+      width: clamp(6rem, 18vw, 22rem);
+      height: auto;
+      display: inline-block;
+      margin-left: 0.05em;
+      flex-shrink: 0;
+      animation: spin-slow 40s linear infinite;
+    }
+
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .hero-sub {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-bottom: 2.5rem;
+      border-top: var(--rule);
+      padding-top: 1.5rem;
+      position: relative;
+      z-index: 2;
+      backdrop-filter: blur(12px) brightness(1.08);
+      -webkit-backdrop-filter: blur(12px) brightness(1.08);
+      background: rgba(245, 240, 232, 0.55);
+    }
+
+    .hero-sub p {
+      max-width: 32ch;
+      font-size: clamp(0.85rem, 1.2vw, 1rem);
+    }
+
+    .hero-location {
+      text-align: right;
+    }
+
+    .hero-location p {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    /* hero background image — bleed right */
+    .hero-bg {
+      position: absolute;
+      right: -2rem;
+      top: 0;
+      bottom: 0;
+      width: 48%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0.12;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* ─── PHILOSOPHY ─────────────────────────────────────────── */
+    .philosophy {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 90vh;
+      border-bottom: var(--rule);
+    }
+
+    .philosophy-text {
+      padding: var(--gap);
+      border-right: var(--rule);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2rem;
+    }
+
+    .philosophy-text h2 {
+      font-size: clamp(2.5rem, 5vw, 5.5rem);
+    }
+
+    .philosophy-text p {
+      max-width: 42ch;
+      font-size: clamp(0.95rem, 1.1vw, 1.1rem);
+    }
+
+    .philosophy-image {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .philosophy-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      filter: grayscale(100%) contrast(1.1);
+      transition: transform 0.8s ease;
+    }
+
+    .philosophy-image:hover img {
+      transform: scale(1.03);
+    }
+
+    /* ─── CRAFT ──────────────────────────────────────────────── */
+    .craft {
+      border-bottom: var(--rule);
+    }
+
+    .craft-visual {
+      position: relative;
+      height: 68vh;
+      border-bottom: var(--rule);
+      overflow: hidden;
+    }
+
+    .craft-image-strip {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .craft-image-strip img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+      filter: grayscale(100%) contrast(1.08);
+    }
+
+    .craft-image-strip img:first-child {
+      border-right: var(--rule);
+      object-position: center center;
+      transform: scale(2);
+      transform-origin: center 90%;
+    }
+
+    .craft-header {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 2.5rem;
+      right: 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 1.75rem 2rem;
+      backdrop-filter: blur(18px) brightness(0.88);
+      -webkit-backdrop-filter: blur(18px) brightness(0.88);
+      background: rgba(10, 10, 10, 0.4);
+      border: 1px solid rgba(245,240,232,0.18);
+    }
+
+    .craft-header h2 {
+      font-size: clamp(2rem, 4vw, 4.5rem);
+      color: var(--white);
+    }
+
+    .craft-header .eyebrow {
+      color: rgba(245,240,232,0.72);
+    }
+
+    .craft-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .craft-item {
+      padding: 2.5rem;
+      border-right: 1.5px solid rgba(245,240,232,0.12);
+      position: relative;
+    }
+
+    .craft-item:last-child { border-right: none; }
+
+    .craft-item .number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4rem;
+      line-height: 1;
+      opacity: 0.15;
+      color: var(--white);
+      position: absolute;
+      top: 1.5rem;
+      right: 2rem;
+    }
+
+    .craft-item h3 {
+      font-size: clamp(1.1rem, 1.6vw, 1.5rem);
+      margin-bottom: 1rem;
+      color: var(--white);
+    }
+
+    .craft-item p {
+      font-size: 1rem;
+      line-height: 1.75;
+      max-width: 30ch;
+      color: rgba(245,240,232,0.78);
+    }
+
+    /* ─── MENU ───────────────────────────────────────────────── */
+    .menu {
+      padding: var(--gap);
+      border-bottom: var(--rule);
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .menu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1.5px solid rgba(245,240,232,0.15);
+      padding-bottom: 1.25rem;
+      margin-bottom: var(--gap);
+    }
+
+    .menu-header h2 {
+      font-size: clamp(2rem, 4vw, 4.5rem);
+      color: var(--white);
+    }
+
+    .menu-header .eyebrow {
+      color: rgba(245,240,232,0.7);
+    }
+
+    .menu-items {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .menu-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      padding: 2rem 0;
+      border-bottom: 1.5px solid rgba(245,240,232,0.1);
+      gap: 2rem;
+      cursor: default;
+      transition: all 0.25s ease;
+      position: relative;
+    }
+
+    .menu-item::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 1.5px;
+      background: var(--white);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .menu-item:hover::after { transform: scaleX(1); }
+
+    .menu-item:hover .menu-item-name {
+      transform: translateX(0.5rem);
+    }
+
+    .menu-item-name {
+      font-size: clamp(2.4rem, 5vw, 5.5rem);
+      transition: transform 0.3s ease;
+    }
+
+    .menu-item-desc {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: 0.9rem;
+      color: rgba(245,240,232,0.72);
+      margin-top: 0.6rem;
+    }
+
+    .menu-item-price {
+      font-family: 'Autobus', sans-serif;
+      font-size: clamp(1.3rem, 2.2vw, 2rem);
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      align-self: center;
+      color: var(--white);
+    }
+
+    /* ─── LOCATION ───────────────────────────────────────────── */
+    .location {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: var(--rule);
+      min-height: 80vh;
+    }
+
+    .location-info {
+      padding: var(--gap);
+      border-right: var(--rule);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 3rem;
+    }
+
+    .location-info h2 {
+      font-size: clamp(3rem, 6vw, 7rem);
+    }
+
+    .location-detail {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .location-row {
+      display: flex;
+      gap: 2rem;
+      align-items: baseline;
+      padding-bottom: 1.5rem;
+      border-bottom: var(--rule);
+    }
+
+    .location-row:last-child { border-bottom: none; }
+
+    .location-row .eyebrow {
+      min-width: 6rem;
+      color: #555;
+    }
+
+    .location-row p {
+      font-size: 1.1rem;
+      font-weight: 400;
+      line-height: 1.6;
+    }
+
+    .location-map {
+      position: relative;
+      overflow: hidden;
+    }
+
+    #anni-map {
+      width: 100%;
+      height: 100%;
+    }
+
+    .map-fallback {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .map-fallback.active {
+      display: block;
+    }
+
+    /* ─── FOOTER ─────────────────────────────────────────────── */
+    footer {
+      padding: 2rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--black);
+      color: var(--white);
+    }
+
+    footer .footer-logo {
+      font-family: 'Churchward', serif;
+      font-size: 1rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    footer .footer-logo img {
+      height: 1.5rem;
+      width: auto;
+      filter: invert(1);
+    }
+
+    footer p {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: 0.78rem;
+      color: rgba(245,240,232,0.6);
+      letter-spacing: 0.08em;
+    }
+
+    /* ─── SCROLL REVEAL ──────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(2rem);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ──────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      nav ul { display: none; }
+
+      .hero-headline h1 { font-size: clamp(4rem, 20vw, 7rem); }
+      .hero-logomark { width: clamp(4rem, 20vw, 8rem); }
+      .hero-sub { flex-direction: column; gap: 1rem; }
+      .hero-sub .hero-location { text-align: left; }
+      .hero-bg { width: 100%; opacity: 0.06; }
+
+      .philosophy { grid-template-columns: 1fr; }
+      .philosophy-text { border-right: none; border-bottom: var(--rule); }
+      .philosophy-image { height: 55vw; }
+
+      .craft-visual { height: 55vw; }
+      .craft-header { bottom: 1.5rem; left: 1rem; right: 1rem; padding: 1.25rem 1.25rem; flex-direction: column; gap: 0.5rem; align-items: flex-start; }
+
+      .craft-grid { grid-template-columns: 1fr; }
+      .craft-item { border-right: none; border-bottom: 1.5px solid rgba(245,240,232,0.12); }
+      .craft-item:last-child { border-bottom: none; }
+
+      .menu-item { padding: 1.5rem 0; }
+
+      .location { grid-template-columns: 1fr; }
+      .location-info { border-right: none; border-bottom: var(--rule); }
+      .location-map { min-height: 40vw; }
+
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Anni</a>
+    <ul>
+      <li><a href="#craft">The Craft</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#location">Find Us</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <img class="hero-bg" src="Assets/dry aged chuck.png" alt="" aria-hidden="true" />
+
+    <div class="hero-inner">
+      <div class="hero-headline">
+        <h1 class="logo-type">ANNI</h1>
+        <img
+          class="hero-logomark"
+          src="Assets/Anni NoBG.svg"
+          alt="Anni burger logomark"
+        />
+      </div>
+    </div>
+
+    <div class="hero-sub">
+      <p>A short menu. Masterful execution.<br>Spanish ingredients worth knowing about.</p>
+      <div class="hero-location">
+        <p class="eyebrow">Santa Catalina</p>
+        <p class="eyebrow">Mallorca</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHILOSOPHY -->
+  <section class="philosophy">
+    <div class="philosophy-text reveal">
+      <p class="eyebrow">The Philosophy</p>
+      <h2 class="display">One thing.<br>Done right.</h2>
+      <p>
+        Anniburger is built on conviction. Top quality Spanish ingredients,
+        a menu short enough to memorise, and execution that leaves nothing to chance.
+        We don't do sides. We don't do sauces in a hundred flavours.
+        We do burgers — and we do them better than anyone.
+      </p>
+    </div>
+    <div class="philosophy-image">
+      <img
+        src="Assets/actionshot.jpeg"
+        alt="Anni burger in action"
+      />
+    </div>
+  </section>
+
+  <!-- CRAFT -->
+  <section class="craft" id="craft">
+    <div class="craft-visual">
+      <div class="craft-image-strip">
+        <img src="Assets/dry aged chuck.png" alt="Spanish dry aged chuck" />
+        <img src="Assets/pexels-magda-ehlers-pexels-33313085.jpg" alt="In-house Mahon cheese" />
+      </div>
+      <div class="craft-header">
+        <h2 class="display reveal">The Craft</h2>
+        <p class="eyebrow">Every detail, considered</p>
+      </div>
+    </div>
+
+    <div class="craft-grid">
+      <div class="craft-item reveal">
+        <span class="number display">01</span>
+        <h3 class="display">The Beef</h3>
+        <p>
+          We grind our own Spanish dry aged chuck in house.
+          Deeply flavourful, with the complexity that only proper dry ageing delivers.
+          No shortcuts. No blends. One cut, treated with respect.
+        </p>
+      </div>
+      <div class="craft-item reveal">
+        <span class="number display">02</span>
+        <h3 class="display">The Cheese</h3>
+        <p>
+          Our Mahon cheese is made in house — starting from Mahon curds,
+          transformed into a perfectly melting burger cheese.
+          A slice unlike anything you will find anywhere else.
+        </p>
+      </div>
+      <div class="craft-item reveal">
+        <span class="number display">03</span>
+        <h3 class="display">The Bun</h3>
+        <p>
+          Baked to Cedric's recipe. Soft, structured, and built to hold
+          everything together without getting in the way.
+          The bun is the frame — it knows its place.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu" id="menu">
+    <div class="menu-header">
+      <h2 class="display">The Menu</h2>
+      <p class="eyebrow">Simple. As it should be.</p>
+    </div>
+
+    <div class="menu-items">
+      <div class="menu-item">
+        <div>
+          <p class="menu-item-name display">Cheeseburger</p>
+          <p class="menu-item-desc">Dry aged chuck · in-house Mahon cheese · Cedric's bun</p>
+        </div>
+        <p class="menu-item-price">€12</p>
+      </div>
+      <div class="menu-item">
+        <div>
+          <p class="menu-item-name display">Double Cheeseburger</p>
+          <p class="menu-item-desc">Two patties · double Mahon · twice the conviction</p>
+        </div>
+        <p class="menu-item-price">€14.50</p>
+      </div>
+      <div class="menu-item">
+        <div>
+          <p class="menu-item-name display">Blue Cheese Burger</p>
+          <p class="menu-item-desc">Dry aged chuck · Spanish blue · bold &amp; uncompromising</p>
+        </div>
+        <p class="menu-item-price">€13</p>
+      </div>
+      <div class="menu-item" style="border-bottom: none;">
+        <div>
+          <p class="menu-item-name display">Veggie Burger</p>
+          <p class="menu-item-desc">Made with the same care · Mahon cheese · Cedric's bun</p>
+        </div>
+        <p class="menu-item-price">€12</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section class="location" id="location">
+    <div class="location-info reveal">
+      <h2 class="display">Find<br>Us</h2>
+      <div class="location-detail">
+        <div class="location-row">
+          <span class="eyebrow">Where</span>
+          <p>Carrer d'Annibal, 32<br>Ponent, 07013 Palma<br>Illes Balears</p>
+        </div>
+        <div class="location-row">
+          <span class="eyebrow">Hours</span>
+          <p>Tuesday – Saturday<br>13:00 – 23:00</p>
+        </div>
+        <div class="location-row">
+          <span class="eyebrow">Note</span>
+          <p>We don't take reservations.<br>Come hungry.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="location-map">
+      <div id="anni-map"></div>
+      <img class="map-fallback" src="Assets/LocationBackup.svg" alt="Anni location map" />
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">
+      <img src="Assets/Anni NoBG.svg" alt="Anni logo" />
+      ANNI
+    </div>
+    <p>Santa Catalina · Palma de Mallorca</p>
+    <p>© 2025 Anniburger</p>
+  </footer>
+
+  <!-- SCROLL REVEAL -->
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(
+      entries => entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      }),
+      { threshold: 0.12 }
+    );
+    reveals.forEach(el => observer.observe(el));
+  </script>
+
+  <!-- GOOGLE MAPS -->
+  <script>
+    function showMapFallback() {
+      document.getElementById('anni-map').style.display = 'none';
+      document.querySelector('.map-fallback').classList.add('active');
+    }
+
+    function initMap() {
+      try {
+        const MAP_STYLES = [
+          { elementType: 'geometry',            stylers: [{ color: '#ede8dc' }] },
+          { elementType: 'labels.text.fill',    stylers: [{ color: '#0a0a0a' }] },
+          { elementType: 'labels.text.stroke',  stylers: [{ color: '#f5f0e8' }] },
+          { featureType: 'road',                elementType: 'geometry',        stylers: [{ color: '#0a0a0a' }] },
+          { featureType: 'road',                elementType: 'geometry.stroke', stylers: [{ color: '#c8c3b7' }] },
+          { featureType: 'road.highway',        elementType: 'geometry',        stylers: [{ color: '#0a0a0a' }] },
+          { featureType: 'road.arterial',       elementType: 'geometry',        stylers: [{ color: '#2a2a2a' }] },
+          { featureType: 'road.local',          elementType: 'geometry',        stylers: [{ color: '#1a1a1a' }] },
+          { featureType: 'water',               elementType: 'geometry',        stylers: [{ color: '#b0aca3' }] },
+          { featureType: 'water',               elementType: 'labels.text.fill',stylers: [{ color: '#5a5550' }] },
+          { featureType: 'landscape.natural',   elementType: 'geometry',        stylers: [{ color: '#e2ddd4' }] },
+          { featureType: 'poi',                 stylers: [{ visibility: 'off' }] },
+          { featureType: 'transit',             stylers: [{ visibility: 'off' }] },
+          { featureType: 'administrative',      elementType: 'geometry',        stylers: [{ visibility: 'off' }] },
+          { featureType: 'administrative.land_parcel', stylers: [{ visibility: 'off' }] },
+        ];
+
+        const map = new google.maps.Map(document.getElementById('anni-map'), {
+          center: { lat: 39.5713, lng: 2.6395 },
+          zoom: 16,
+          styles: MAP_STYLES,
+          disableDefaultUI: true,
+          zoomControl: true,
+          zoomControlOptions: { position: google.maps.ControlPosition.RIGHT_BOTTOM },
+          gestureHandling: 'cooperative',
+        });
+
+        const markerIcon = {
+          path: google.maps.SymbolPath.CIRCLE,
+          scale: 10,
+          fillColor: '#0a0a0a',
+          fillOpacity: 1,
+          strokeColor: '#f5f0e8',
+          strokeWeight: 2.5,
+        };
+
+        const infoContent = `
+          <div style="font-family:sans-serif;padding:0.5rem 0.75rem;font-size:0.8rem;letter-spacing:0.08em;color:#0a0a0a;line-height:1.5;">
+            <strong style="text-transform:uppercase;letter-spacing:0.12em;">ANNI</strong><br>
+            Carrer d'Annibal, 32<br>Palma, Mallorca
+          </div>`;
+
+        const infoWindow = new google.maps.InfoWindow({ content: infoContent });
+
+        const geocoder = new google.maps.Geocoder();
+        geocoder.geocode(
+          { address: "Carrer d'Annibal 32, 07013 Palma, Illes Balears, Spain" },
+          function (results, status) {
+            if (status === 'OK' && results[0]) {
+              const location = results[0].geometry.location;
+              map.setCenter(location);
+              const marker = new google.maps.Marker({
+                position: location,
+                map,
+                icon: markerIcon,
+                title: "ANNI — Carrer d'Annibal, 32",
+              });
+              marker.addListener('click', () => infoWindow.open(map, marker));
+            } else {
+              showMapFallback();
+            }
+          }
+        );
+
+      } catch (e) {
+        showMapFallback();
+      }
+    }
+
+    window.gm_authFailure = showMapFallback;
+  </script>
+  <script
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAvXvSdL3yv5622hyOCcJNCRqctsExHwfU&callback=initMap"
+    async defer
+    onerror="showMapFallback()"
+  ></script>
+
+</body>
+</html>
