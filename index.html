@@ -131,6 +131,39 @@
 
     nav a:hover { opacity: 0.4; }
 
+    /* ─── LANG TOGGLE ────────────────────────────────────────── */
+    .lang-toggle {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      border: var(--rule);
+    }
+
+    .lang-btn {
+      font-family: 'Autobus', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--black);
+      background: transparent;
+      border: none;
+      padding: 0.3rem 0.65rem;
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s;
+      line-height: 1;
+    }
+
+    .lang-btn + .lang-btn {
+      border-left: var(--rule);
+    }
+
+    .lang-btn:hover { background: rgba(10,10,10,0.06); }
+
+    .lang-btn.active {
+      background: var(--black);
+      color: var(--white);
+    }
+
     /* ─── HERO ────────────────────────────────────────────────── */
     .hero {
       min-height: 100svh;
@@ -602,10 +635,15 @@
   <nav>
     <a href="#" class="nav-logo">Anni</a>
     <ul>
-      <li><a href="#craft">The Craft</a></li>
-      <li><a href="#menu">Menu</a></li>
-      <li><a href="#location">Find Us</a></li>
+      <li><a href="#craft" data-i18n="nav-craft">The Craft</a></li>
+      <li><a href="#menu" data-i18n="nav-menu">Menu</a></li>
+      <li><a href="#location" data-i18n="nav-location">Find Us</a></li>
     </ul>
+    <div class="lang-toggle">
+      <button class="lang-btn active" data-lang="en">EN</button>
+      <button class="lang-btn" data-lang="es">ES</button>
+      <button class="lang-btn" data-lang="ca">CA</button>
+    </div>
   </nav>
 
   <!-- HERO -->
@@ -624,7 +662,7 @@
     </div>
 
     <div class="hero-sub">
-      <p>A short menu. Masterful execution.<br>Spanish ingredients worth knowing about.</p>
+      <p data-i18n="hero-tagline">A short menu. Masterful execution.<br>Spanish ingredients worth knowing about.</p>
       <div class="hero-location">
         <p class="eyebrow">Santa Catalina</p>
         <p class="eyebrow">Mallorca</p>
@@ -635,9 +673,9 @@
   <!-- PHILOSOPHY -->
   <section class="philosophy">
     <div class="philosophy-text reveal">
-      <p class="eyebrow">The Philosophy</p>
-      <h2 class="display">One thing.<br>Done right.</h2>
-      <p>
+      <p class="eyebrow" data-i18n="philosophy-eyebrow">The Philosophy</p>
+      <h2 class="display" data-i18n="philosophy-h2">One thing.<br>Done right.</h2>
+      <p data-i18n="philosophy-body">
         Anniburger is built on conviction. Top quality Spanish ingredients,
         a menu short enough to memorise, and execution that leaves nothing to chance.
         We don't do sides. We don't do sauces in a hundred flavours.
@@ -660,16 +698,16 @@
         <img src="Assets/pexels-magda-ehlers-pexels-33313085.jpg" alt="In-house Mahon cheese" />
       </div>
       <div class="craft-header">
-        <h2 class="display reveal">The Craft</h2>
-        <p class="eyebrow">Every detail, considered</p>
+        <h2 class="display reveal" data-i18n="craft-h2">The Craft</h2>
+        <p class="eyebrow" data-i18n="craft-eyebrow">Every detail, considered</p>
       </div>
     </div>
 
     <div class="craft-grid">
       <div class="craft-item reveal">
         <span class="number display">01</span>
-        <h3 class="display">The Beef</h3>
-        <p>
+        <h3 class="display" data-i18n="craft-01-h3">The Beef</h3>
+        <p data-i18n="craft-01-p">
           We grind our own Spanish dry aged chuck in house.
           Deeply flavourful, with the complexity that only proper dry ageing delivers.
           No shortcuts. No blends. One cut, treated with respect.
@@ -677,8 +715,8 @@
       </div>
       <div class="craft-item reveal">
         <span class="number display">02</span>
-        <h3 class="display">The Cheese</h3>
-        <p>
+        <h3 class="display" data-i18n="craft-02-h3">The Cheese</h3>
+        <p data-i18n="craft-02-p">
           Our Mahon cheese is made in house — starting from Mahon curds,
           transformed into a perfectly melting burger cheese.
           A slice unlike anything you will find anywhere else.
@@ -686,8 +724,8 @@
       </div>
       <div class="craft-item reveal">
         <span class="number display">03</span>
-        <h3 class="display">The Bun</h3>
-        <p>
+        <h3 class="display" data-i18n="craft-03-h3">The Bun</h3>
+        <p data-i18n="craft-03-p">
           Baked to Cedric's recipe. Soft, structured, and built to hold
           everything together without getting in the way.
           The bun is the frame — it knows its place.
@@ -699,36 +737,36 @@
   <!-- MENU -->
   <section class="menu" id="menu">
     <div class="menu-header">
-      <h2 class="display">The Menu</h2>
-      <p class="eyebrow">Simple. As it should be.</p>
+      <h2 class="display" data-i18n="menu-h2">The Menu</h2>
+      <p class="eyebrow" data-i18n="menu-eyebrow">Simple. As it should be.</p>
     </div>
 
     <div class="menu-items">
       <div class="menu-item">
         <div>
           <p class="menu-item-name display">Cheeseburger</p>
-          <p class="menu-item-desc">Dry aged chuck · in-house Mahon cheese · Cedric's bun</p>
+          <p class="menu-item-desc" data-i18n="menu-01-desc">Dry aged chuck · in-house Mahon cheese · Cedric's bun</p>
         </div>
         <p class="menu-item-price">€12</p>
       </div>
       <div class="menu-item">
         <div>
           <p class="menu-item-name display">Double Cheeseburger</p>
-          <p class="menu-item-desc">Two patties · double Mahon · twice the conviction</p>
+          <p class="menu-item-desc" data-i18n="menu-02-desc">Two patties · double Mahon · twice the conviction</p>
         </div>
         <p class="menu-item-price">€14.50</p>
       </div>
       <div class="menu-item">
         <div>
           <p class="menu-item-name display">Blue Cheese Burger</p>
-          <p class="menu-item-desc">Dry aged chuck · Spanish blue · bold &amp; uncompromising</p>
+          <p class="menu-item-desc" data-i18n="menu-03-desc">Dry aged chuck · Spanish blue · bold &amp; uncompromising</p>
         </div>
         <p class="menu-item-price">€13</p>
       </div>
       <div class="menu-item" style="border-bottom: none;">
         <div>
           <p class="menu-item-name display">Veggie Burger</p>
-          <p class="menu-item-desc">Made with the same care · Mahon cheese · Cedric's bun</p>
+          <p class="menu-item-desc" data-i18n="menu-04-desc">Made with the same care · Mahon cheese · Cedric's bun</p>
         </div>
         <p class="menu-item-price">€12</p>
       </div>
@@ -738,19 +776,19 @@
   <!-- LOCATION -->
   <section class="location" id="location">
     <div class="location-info reveal">
-      <h2 class="display">Find<br>Us</h2>
+      <h2 class="display" data-i18n="location-h2">Find<br>Us</h2>
       <div class="location-detail">
         <div class="location-row">
-          <span class="eyebrow">Where</span>
+          <span class="eyebrow" data-i18n="location-where">Where</span>
           <p>Carrer d'Annibal, 32<br>Ponent, 07013 Palma<br>Illes Balears</p>
         </div>
         <div class="location-row">
-          <span class="eyebrow">Hours</span>
-          <p>Tuesday – Saturday<br>13:00 – 23:00</p>
+          <span class="eyebrow" data-i18n="location-hours-label">Hours</span>
+          <p data-i18n="location-hours-text">Tuesday – Saturday<br>13:00 – 23:00</p>
         </div>
         <div class="location-row">
-          <span class="eyebrow">Note</span>
-          <p>We don't take reservations.<br>Come hungry.</p>
+          <span class="eyebrow" data-i18n="location-note-label">Note</span>
+          <p data-i18n="location-note-text">We don't take reservations.<br>Come hungry.</p>
         </div>
       </div>
     </div>
@@ -784,6 +822,130 @@
       { threshold: 0.12 }
     );
     reveals.forEach(el => observer.observe(el));
+  </script>
+
+  <!-- TRANSLATIONS -->
+  <script>
+    const translations = {
+      en: {
+        'nav-craft':            'The Craft',
+        'nav-menu':             'Menu',
+        'nav-location':         'Find Us',
+        'hero-tagline':         'A short menu. Masterful execution.<br>Spanish ingredients worth knowing about.',
+        'philosophy-eyebrow':   'The Philosophy',
+        'philosophy-h2':        'One thing.<br>Done right.',
+        'philosophy-body':      'Anniburger is built on conviction. Top quality Spanish ingredients, a menu short enough to memorise, and execution that leaves nothing to chance. We don’t do sides. We don’t do sauces in a hundred flavours. We do burgers — and we do them better than anyone.',
+        'craft-h2':             'The Craft',
+        'craft-eyebrow':        'Every detail, considered',
+        'craft-01-h3':          'The Beef',
+        'craft-01-p':           'We grind our own Spanish dry aged chuck in house. Deeply flavourful, with the complexity that only proper dry ageing delivers. No shortcuts. No blends. One cut, treated with respect.',
+        'craft-02-h3':          'The Cheese',
+        'craft-02-p':           'Our Mahon cheese is made in house — starting from Mahon curds, transformed into a perfectly melting burger cheese. A slice unlike anything you will find anywhere else.',
+        'craft-03-h3':          'The Bun',
+        'craft-03-p':           'Baked to Cedric’s recipe. Soft, structured, and built to hold everything together without getting in the way. The bun is the frame — it knows its place.',
+        'menu-h2':              'The Menu',
+        'menu-eyebrow':         'Simple. As it should be.',
+        'menu-01-desc':         'Dry aged chuck · in-house Mahon cheese · Cedric’s bun',
+        'menu-02-desc':         'Two patties · double Mahon · twice the conviction',
+        'menu-03-desc':         'Dry aged chuck · Spanish blue · bold &amp; uncompromising',
+        'menu-04-desc':         'Made with the same care · Mahon cheese · Cedric’s bun',
+        'location-h2':          'Find<br>Us',
+        'location-where':       'Where',
+        'location-hours-label': 'Hours',
+        'location-hours-text':  'Tuesday – Saturday<br>13:00 – 23:00',
+        'location-note-label':  'Note',
+        'location-note-text':   'We don’t take reservations.<br>Come hungry.',
+      },
+      es: {
+        'nav-craft':            'El Arte',
+        'nav-menu':             'Menú',
+        'nav-location':         'Encúentranos',
+        'hero-tagline':         'Una carta corta. Ejecución maestra.<br>Ingredientes españoles que merecen conocerse.',
+        'philosophy-eyebrow':   'La Filosofía',
+        'philosophy-h2':        'Una cosa.<br>Bien hecha.',
+        'philosophy-body':      'Anniburger se construye sobre convicciones. Ingredientes españoles de primera calidad, una carta lo suficientemente corta para memorizar, y una ejecución que no deja nada al azar. Sin guarniciones. Sin salsas en cien sabores. Hacemos hamburguesas — y las hacemos mejor que nadie.',
+        'craft-h2':             'El Arte',
+        'craft-eyebrow':        'Cada detalle, considerado',
+        'craft-01-h3':          'La Carne',
+        'craft-01-p':           'Molemos nuestro propio chuck español madurado en seco. Profundamente sabroso, con la complejidad que solo una maduración adecuada puede ofrecer. Sin atajos. Sin mezclas. Un solo corte, tratado con respeto.',
+        'craft-02-h3':          'El Queso',
+        'craft-02-p':           'Nuestro queso Mahón se elabora en casa — partiendo de cuajada de Mahón, transformada en un queso fundente perfecto para hamburguesas. Una loncha como ninguna otra que encontrarás en otro lugar.',
+        'craft-03-h3':          'El Pan',
+        'craft-03-p':           'Horneado según la receta de Cédric. Suave, estructurado y construido para mantener todo junto sin interponerse. El pan es el marco — sabe cuál es su lugar.',
+        'menu-h2':              'El Menú',
+        'menu-eyebrow':         'Simple. Como debe ser.',
+        'menu-01-desc':         'Chuck madurado en seco · queso Mahón artesanal · pan de Cédric',
+        'menu-02-desc':         'Dos filetes · doble Mahón · el doble de convicción',
+        'menu-03-desc':         'Chuck madurado en seco · queso azul español · intenso e irrenunciable',
+        'menu-04-desc':         'Elaborado con el mismo cuidado · queso Mahón · pan de Cédric',
+        'location-h2':          'Dónde<br>Estamos',
+        'location-where':       'Dónde',
+        'location-hours-label': 'Horario',
+        'location-hours-text':  'Martes – Sábado<br>13:00 – 23:00',
+        'location-note-label':  'Nota',
+        'location-note-text':   'No aceptamos reservas.<br>Ven con hambre.',
+      },
+      ca: {
+        'nav-craft':            "L'Art",
+        'nav-menu':             'Menú',
+        'nav-location':         "Troba'ns",
+        'hero-tagline':         'Una carta curta. Execució magistral.<br>Ingredients espanyols que val la pena conèixer.',
+        'philosophy-eyebrow':   'La Filosofia',
+        'philosophy-h2':        'Una cosa.<br>Ben feta.',
+        'philosophy-body':      'Anniburger es fonamenta en la convicció. Ingredients espanyols de primera qualitat, una carta prou curta per memoritzar, i una execució que no deixa res a l’atzar. Sense guarnicions. Sense salses en cent sabors. Fem hamburgueses — i les fem millor que ningú.',
+        'craft-h2':             "L'Art",
+        'craft-eyebrow':        'Cada detall, considerat',
+        'craft-01-h3':          'La Carn',
+        'craft-01-p':           'Triturem el nostre propi chuck espanyol madurat en sec. Profundament saborós, amb la complexitat que només una maduració adequada pot oferir. Sense dreceres. Sense barreges. Un sol tall, tractat amb respecte.',
+        'craft-02-h3':          'El Formatge',
+        'craft-02-p':           'El nostre formatge Mahón s’elabora a casa — partint de la mato de Mahón, transformat en un formatge de fusió perfecta per a hamburgueses. Una llesca com cap altra que trobaràs en cap altre lloc.',
+        'craft-03-h3':          'El Pa',
+        'craft-03-p':           'Cuit seguint la recepta de Cèdric. Suau, estructurat i fet per mantenir-ho tot unit sense destorbar. El pa és el marc — sap quin és el seu lloc.',
+        'menu-h2':              'El Menú',
+        'menu-eyebrow':         'Simple. Com ha de ser.',
+        'menu-01-desc':         'Chuck madurat en sec · formatge Mahón artesanal · pa de Cèdric',
+        'menu-02-desc':         'Dos filets · doble Mahón · el doble de convicció',
+        'menu-03-desc':         'Chuck madurat en sec · formatge blau espanyol · intens i indefugible',
+        'menu-04-desc':         'Elaborat amb la mateixa cura · formatge Mahón · pa de Cèdric',
+        'location-h2':          'On<br>Estem',
+        'location-where':       'On',
+        'location-hours-label': 'Horari',
+        'location-hours-text':  'Dimarts – Dissabte<br>13:00 – 23:00',
+        'location-note-label':  'Nota',
+        'location-note-text':   'No acceptem reserves.<br>Vine amb gana.',
+      },
+    };
+
+    const langMap = { en: 'en', es: 'es', ca: 'ca' };
+
+    function applyLang(lang) {
+      const t = translations[lang];
+      if (!t) return;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key] !== undefined) el.innerHTML = t[key];
+      });
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+      });
+
+      document.documentElement.lang = langMap[lang] || lang;
+      try { localStorage.setItem('anni-lang', lang); } catch (_) {}
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => applyLang(btn.getAttribute('data-lang')));
+    });
+
+    (function init() {
+      let saved;
+      try { saved = localStorage.getItem('anni-lang'); } catch (_) {}
+      const browserLang = (navigator.language || '').slice(0, 2).toLowerCase();
+      const detected = saved || (['es', 'ca'].includes(browserLang) ? browserLang : 'en');
+      applyLang(detected);
+    })();
   </script>
 
   <!-- GOOGLE MAPS -->
